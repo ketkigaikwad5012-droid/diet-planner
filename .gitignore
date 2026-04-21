@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite
+*.sqlite3
+diet_planner.db
+*.log
+venv/
+.venv/
+env/
+ENV/
+.DS_Store
+Thumbs.db

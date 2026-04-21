@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthy Recipes - Diet Planner</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80")
+          no-repeat center center/cover;
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: #fff;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        background-color: rgba(27, 109, 46, 0.95);
+        box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #d6d6d6;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #f6f6f6;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: #ffffff;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 30px auto;
+        padding: 0 20px;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .page-header h1 {
+        font-size: 2.5rem;
+        color: #ffd700;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .page-header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      .section-header {
+        color: #ffd700;
+        margin: 40px 0 20px 0;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #ffd700;
+      }
+
+      .filters-section {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .filters-section h3 {
+        color: #ffd700;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .filter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+      }
+
+      .filter-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .filter-group label {
+        color: #ffd700;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .filter-group select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: rgb(0, 0, 0);
+        font-size: 14px;
+      }
+
+      .recipes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+
+      .recipe-card {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        color: #fff;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .recipe-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      .recipe-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: linear-gradient(to bottom, #ffd700, #c0b995);
+      }
+
+      .recipe-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .recipe-card h3 {
+        color: #ffd700;
+        margin-bottom: 10px;
+        font-size: 1.3rem;
+        flex: 1;
+      }
+
+      .recipe-type {
+        font-size: 0.9rem;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+
+      .veg-type {
+        background: rgba(0, 255, 0, 0.2);
+        color: #00ff00;
+        border: 1px solid rgba(0, 255, 0, 0.3);
+      }
+
+      .nonveg-type {
+        background: rgba(255, 0, 0, 0.2);
+        color: #ff4444;
+        border: 1px solid rgba(255, 0, 0, 0.3);
+      }
+
+      .recipe-meta {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+      }
+
+      .recipe-badge {
+        background: rgba(255, 215, 0, 0.2);
+        color: #ffd700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+      }
+
+      .recipe-content {
+        margin-top: 15px;
+      }
+
+      .recipe-content p {
+        margin-bottom: 10px;
+        color: #ccc;
+      }
+
+      .recipe-content strong {
+        color: #ffd700;
+      }
+
+      .recipe-content ul,
+      .recipe-content ol {
+        margin: 10px 0 10px 20px;
+        color: #ccc;
+      }
+
+      .recipe-content li {
+        margin-bottom: 5px;
+        line-height: 1.4;
+      }
+
+      .add-recipe-section {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        margin-top: 40px;
+      }
+
+      .add-recipe-section h3 {
+        color: #ffd700;
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 1.5rem;
+      }
+
+      .recipe-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .form-group label {
+        color: #ffd700;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.1);
+        color: #f2f3f5;
+        font-size: 14px;
+        transition: all 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #ffd700;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .btn-submit {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, #ffd700, #c0b995);
+        color: black;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 1.1rem;
+        transition: all 0.3s;
+        margin-top: 10px;
+      }
+
+      .btn-submit:hover {
+        background: linear-gradient(135deg, #a08e44, #b39c6d);
+        transform: scale(1.02);
+      }
+
+      .no-recipes {
+        text-align: center;
+        padding: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        color: #e8e8e8;
+        grid-column: 1 / -1;
+      }
+
+      .recipe-details {
+        display: none;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .recipe-card.expanded .recipe-details {
+        display: block;
+      }
+
+      .toggle-btn {
+        background: rgba(255, 215, 0, 0.2);
+        color: #ffd700;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        padding: 8px 15px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: all 0.3s;
+      }
+
+      .toggle-btn:hover {
+        background: rgba(255, 215, 0, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 15px 20px;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-links {
+          gap: 15px;
+        }
+
+        .recipe-form {
+          grid-template-columns: 1fr;
+        }
+
+        .recipes-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .filter-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .container {
+          padding: 0 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navbar-brand" href="{{ url_for('dashboard') }}">Diet Planner</a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('progress') }}">Progress</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="page-header">
+        <h1>Healthy Recipes</h1>
+        <p>Discover delicious and nutritious recipes for your health goals</p>
+      </div>
+
+      <!-- Filters Section -->
+      <div class="filters-section">
+        <h3>Filter Recipes</h3>
+        <div class="filter-grid">
+          <div class="filter-group">
+            <label for="typeFilter">Diet Type</label>
+            <select id="typeFilter" onchange="filterRecipes()">
+              <option value="all">All Types</option>
+              <option value="veg">Vegetarian</option>
+              <option value="nonveg">Non-Vegetarian</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="goalFilter">Health Goal</label>
+            <select id="goalFilter" onchange="filterRecipes()">
+              <option value="all">All Goals</option>
+              <option value="weight_loss">Weight Loss</option>
+              <option value="muscle_gain">Muscle Gain</option>
+              <option value="heart_health">Heart Health</option>
+              <option value="diabetic">Diabetic Friendly</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="timeFilter">Prep Time</label>
+            <select id="timeFilter" onchange="filterRecipes()">
+              <option value="all">Any Time</option>
+              <option value="quick">Quick (Under 15 min)</option>
+              <option value="medium">Medium (15-30 min)</option>
+              <option value="long">Long (30+ min)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vegetarian Recipes Section -->
+      <h2 class="section-header">Vegetarian Recipes</h2>
+      <div class="recipes-grid" id="vegRecipesGrid">
+        {% for recipe in recipes if recipe.type == 'veg' %}
+        <div
+          class="recipe-card"
+          data-type="{{ recipe.type }}"
+          data-goal="{{ recipe.goal }}"
+          data-time="medium"
+        >
+          <div class="recipe-header">
+            <h3>{{ recipe.name }}</h3>
+            <div class="recipe-type veg-type">Vegetarian</div>
+          </div>
+
+          <div class="recipe-meta">
+            <span class="recipe-badge"
+              >{{ recipe.goal.replace('_', ' ').title() }}</span
+            >
+          </div>
+
+          <div class="recipe-content">
+            <button class="toggle-btn" onclick="toggleRecipeDetails(this)">
+              Show Details
+            </button>
+            <div class="recipe-details">
+              <p><strong>Ingredients:</strong></p>
+              <ul>
+                {% for ing in recipe.ingredients %}
+                <li>{{ ing }}</li>
+                {% endfor %}
+              </ul>
+
+              <p><strong>Steps:</strong></p>
+              <ol>
+                {% for step in recipe.steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+              </ol>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Non-Vegetarian Recipes Section -->
+      <h2 class="section-header">Non-Vegetarian Recipes</h2>
+      <div class="recipes-grid" id="nonvegRecipesGrid">
+        {% for recipe in recipes if recipe.type == 'nonveg' %}
+        <div
+          class="recipe-card"
+          data-type="{{ recipe.type }}"
+          data-goal="{{ recipe.goal }}"
+          data-time="medium"
+        >
+          <div class="recipe-header">
+            <h3>{{ recipe.name }}</h3>
+            <div class="recipe-type nonveg-type">Non-Vegetarian</div>
+          </div>
+
+          <div class="recipe-meta">
+            <span class="recipe-badge"
+              >{{ recipe.goal.replace('_', ' ').title() }}</span
+            >
+          </div>
+
+          <div class="recipe-content">
+            <button class="toggle-btn" onclick="toggleRecipeDetails(this)">
+              Show Details
+            </button>
+            <div class="recipe-details">
+              <p><strong>Ingredients:</strong></p>
+              <ul>
+                {% for ing in recipe.ingredients %}
+                <li>{{ ing }}</li>
+                {% endfor %}
+              </ul>
+
+              <p><strong>Steps:</strong></p>
+              <ol>
+                {% for step in recipe.steps %}
+                <li>{{ step }}</li>
+                {% endfor %}
+              </ol>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Add Recipe Section -->
+      <div class="add-recipe-section">
+        <h3>Add Your Own Recipe</h3>
+        <form
+          method="POST"
+          action="{{ url_for('recipes_page') }}"
+          class="recipe-form"
+        >
+          <div class="form-group">
+            <label for="name">Recipe Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g., Vegetable Curry"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="type">Diet Type</label>
+            <select id="type" name="type" required>
+              <option value="">Select Type</option>
+              <option value="veg">Vegetarian</option>
+              <option value="nonveg">Non-Vegetarian</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="goal">Health Goal</label>
+            <select id="goal" name="goal" required>
+              <option value="">Select Goal</option>
+              <option value="weight_loss">Weight Loss</option>
+              <option value="muscle_gain">Muscle Gain</option>
+              <option value="heart_health">Heart Health</option>
+              <option value="diabetic">Diabetic Friendly</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="ingredients">Ingredients (one per line)</label>
+            <textarea
+              id="ingredients"
+              name="ingredients"
+              placeholder="2 cups rice&#10;1 onion&#10;1 tomato&#10;Spices..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="steps">Steps (one per line)</label>
+            <textarea
+              id="steps"
+              name="steps"
+              placeholder="Chop the vegetables...&#10;Cook the rice...&#10;Mix everything together..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Add Recipe</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function filterRecipes() {
+        const type = document.getElementById("typeFilter").value;
+        const goal = document.getElementById("goalFilter").value;
+        const time = document.getElementById("timeFilter").value;
+
+        const cards = document.querySelectorAll(".recipe-card");
+
+        cards.forEach((card) => {
+          const cardType = card.dataset.type;
+          const cardGoal = card.dataset.goal;
+          const cardTime = card.dataset.time;
+
+          const typeMatch = type === "all" || cardType === type;
+          const goalMatch = goal === "all" || cardGoal === goal;
+          const timeMatch = time === "all" || cardTime === time;
+
+          if (typeMatch && goalMatch && timeMatch) {
+            card.style.display = "block";
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        // Show/hide section headers based on visibility
+        const vegSection = document.querySelector("#vegRecipesGrid");
+        const nonvegSection = document.querySelector("#nonvegRecipesGrid");
+
+        const vegHeader = document.querySelector(
+          ".section-header:first-of-type"
+        );
+        const nonvegHeader = vegHeader.nextElementSibling.nextElementSibling;
+
+        const visibleVegRecipes = vegSection.querySelectorAll(
+          '.recipe-card[style*="block"]'
+        ).length;
+        const visibleNonvegRecipes = nonvegSection.querySelectorAll(
+          '.recipe-card[style*="block"]'
+        ).length;
+
+        vegHeader.style.display = visibleVegRecipes > 0 ? "block" : "none";
+        nonvegHeader.style.display =
+          visibleNonvegRecipes > 0 ? "block" : "none";
+      }
+
+      function toggleRecipeDetails(button) {
+        const recipeCard = button.closest(".recipe-card");
+        const details = recipeCard.querySelector(".recipe-details");
+        const isExpanded = recipeCard.classList.contains("expanded");
+
+        if (isExpanded) {
+          recipeCard.classList.remove("expanded");
+          button.textContent = "Show Details";
+        } else {
+          recipeCard.classList.add("expanded");
+          button.textContent = "Hide Details";
+        }
+      }
+
+      // Initialize filters and show all recipes by default
+      document.addEventListener("DOMContentLoaded", function () {
+        filterRecipes();
+      });
+    </script>
+  </body>
+</html>

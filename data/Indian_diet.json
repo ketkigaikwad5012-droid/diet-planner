@@ -1,0 +1,12 @@
+[
+  { "name": "Roti", "calories": 120 },
+  { "name": "Dal", "calories": 80 },
+  { "name": "Rice", "calories": 130 },
+  { "name": "Paneer", "calories": 265 },
+  { "name": "Vegetable Sabzi", "calories": 50 },
+  { "name": "Poha", "calories": 250 },
+  { "name": "Idli", "calories": 70 },
+  { "name": "Sambar", "calories": 80 },
+  { "name": "Milk", "calories": 60 },
+  { "name": "Curd", "calories": 60 }
+]

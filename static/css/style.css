@@ -1,0 +1,85 @@
+/* Main container style */
+.container {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 20px;
+  border-radius: 12px;
+  width: 80%;
+  margin: auto;
+  margin-top: 50px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(255, 254, 254, 0.2);
+}
+
+/* Navbar */
+.navbar {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+}
+
+.navbar .nav-links a {
+  color: rgb(255, 255, 255);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.navbar .nav-links a:hover {
+  color: #ffcc00;
+}
+
+/* Calorie Tracker */
+.calorie-container {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(255, 254, 254, 0.896);
+  text-align: center;
+}
+
+.calorie-container h2 {
+  margin-bottom: 20px;
+}
+
+.calorie-container input,
+.calorie-container button {
+  width: 90%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.calorie-container button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.calorie-container button:hover {
+  background: #0056b3;
+}
+/* Font color for BMI & Calorie Calculator */
+.calorie-container,
+.calorie-container label,
+.calorie-container input,
+.calorie-container select,
+.calorie-container button,
+.calorie-container p {
+  color: #ffffff; /* Change this to any color you want, e.g., #fff, #000, #52a895 */
+}
+
+/* Optional: Button text color */
+.calorie-container button {
+  color: #ffffff; /* ensures button text is visible */
+  background-color: #007bff; /* keep button background or change */
+}

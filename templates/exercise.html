@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise - Diet Planner</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: url("https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1600&q=80")
+          no-repeat center center/cover;
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: #fff;
+      }
+
+      .navbar {
+        width: 100%;
+        background: rgba(46, 125, 50, 0.95);
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+      }
+
+      .navbar-brand {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fdfdfd;
+        text-decoration: none;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .nav-links a {
+        color: #ffffff !important;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        padding: 8px 16px;
+        border-radius: 25px;
+      }
+
+      .nav-links a:hover {
+        color: #2e8b57 !important;
+        background: rgba(46, 139, 87, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 40px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .page-title {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ffd700, #c0b995);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .page-subtitle {
+        font-size: 1.3rem;
+        color: #ccc;
+        margin-bottom: 10px;
+      }
+
+      .bmi-info {
+        display: inline-block;
+        padding: 8px 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.2),
+          rgba(192, 185, 149, 0.2)
+        );
+        color: #ffd700;
+        border-radius: 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+      }
+
+      .exercise-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .exercise-card {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      .exercise-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(135deg, #ffd700, #c0b995);
+      }
+
+      .exercise-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        border-color: rgba(255, 215, 0, 0.4);
+      }
+
+      .card-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ffd700;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .card-subtitle {
+        font-size: 1.1rem;
+        color: #ccc;
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+
+      .exercise-item {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .exercise-item:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(5px);
+      }
+
+      .exercise-name {
+        font-weight: 600;
+        color: #ffd700;
+        margin-bottom: 5px;
+      }
+
+      .exercise-details {
+        font-size: 0.9rem;
+        color: #ccc;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .weekly-plan {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        padding: 30px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      .weekly-plan h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ffd700;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .day-item {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 12px 15px;
+        margin-bottom: 8px;
+        border-left: 4px solid #ffd700;
+        transition: all 0.3s ease;
+      }
+
+      .day-item:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(5px);
+      }
+
+      .tips-section {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      .tips-section h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ffd700;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .tip-item {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-left: 4px solid #c0b995;
+        transition: all 0.3s ease;
+      }
+
+      .tip-item:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateX(5px);
+      }
+
+      .tip-item::before {
+        content: "💡";
+        margin-right: 10px;
+      }
+
+      .btn-back {
+        display: inline-block;
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #c0b995, #b39c6d);
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .btn-back:hover {
+        background: linear-gradient(135deg, #b39c6d, #a38c5d);
+        transform: scale(1.05);
+        color: white;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 15px 20px;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-links {
+          gap: 15px;
+        }
+
+        .page-title {
+          font-size: 2.5rem;
+        }
+
+        .exercise-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .container {
+          margin: 20px auto;
+          padding: 0 15px;
+        }
+
+        .exercise-details {
+          flex-direction: column;
+          gap: 5px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .page-title {
+          font-size: 2rem;
+        }
+
+        .exercise-card,
+        .weekly-plan,
+        .tips-section {
+          padding: 20px;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <a class="navbar-brand" href="{{ url_for('dashboard') }}">Diet Planner</a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('progress') }}">Progress</a>
+        <a href="{{ url_for('exercise') }}">Exercise</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+        <a href="{{ url_for('profile') }}">
+          <img
+            src="{{ url_for('static', filename='images/profile_icon.png') }}"
+            alt="Profile"
+            width="30"
+            height="30"
+          />
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">💪 Exercise & Fitness</h1>
+        <p class="page-subtitle">
+          Personalized workout plans based on your health profile
+        </p>
+        {% if user_bmi is not none %}
+        <div class="bmi-info">Your BMI: {{ "%.1f"|format(user_bmi) }}</div>
+        {% else %}
+        <div class="bmi-info">Your BMI: Not available</div>
+        {% endif %}
+      </div>
+
+      <!-- Exercise Plan Category -->
+      <div class="exercise-card">
+        <h2 class="card-title">{{ exercise_plan.category }}</h2>
+        <p class="card-subtitle">{{ exercise_plan.focus }}</p>
+      </div>
+
+      <!-- Daily Exercises -->
+      <div class="exercise-card">
+        <h3 class="card-title">🏃‍♂️ Daily Exercises</h3>
+        {% for exercise in exercise_plan.daily_exercises %}
+        <div class="exercise-item">
+          <div class="exercise-name">{{ exercise.name }}</div>
+          <div class="exercise-details">
+            <span>Sets: {{ exercise.sets }}</span>
+            <span>Reps: {{ exercise.reps }}</span>
+            <span>Duration: {{ exercise.duration }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Weekly Plan -->
+      <div class="weekly-plan">
+        <h3>📅 Weekly Exercise Plan</h3>
+        {% for day in exercise_plan.weekly_plan %}
+        <div class="day-item">{{ day }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Tips Section -->
+      <div class="tips-section">
+        <h3>💡 Important Tips</h3>
+        {% for tip in exercise_plan.tips %}
+        <div class="tip-item">{{ tip }}</div>
+        {% endfor %}
+      </div>
+
+      <!-- Back Button -->
+      <div style="text-align: center">
+        <a href="{{ url_for('dashboard') }}" class="btn-back"
+          >⬅ Back to Dashboard</a
+        >
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Add animation effects
+      document.addEventListener("DOMContentLoaded", function () {
+        const cards = document.querySelectorAll(
+          ".exercise-card, .weekly-plan, .tips-section",
+        );
+        cards.forEach((card, index) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(30px)";
+
+          setTimeout(() => {
+            card.style.transition = "all 0.6s ease";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+          }, index * 200);
+        });
+      });
+
+      // Add hover effects for exercise items
+      const exerciseItems = document.querySelectorAll(".exercise-item");
+      exerciseItems.forEach((item) => {
+        item.addEventListener("mouseenter", function () {
+          this.style.transform = "translateX(10px)";
+        });
+        item.addEventListener("mouseleave", function () {
+          this.style.transform = "translateX(5px)";
+        });
+      });
+    </script>
+  </body>
+</html>

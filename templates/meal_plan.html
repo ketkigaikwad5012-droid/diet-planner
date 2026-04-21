@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal Plan - Diet Planner</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <style>
+      body {
+        background: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80")
+          no-repeat center center/cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+      }
+      .glass-container {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 20px;
+        margin: 60px auto;
+        width: 80%;
+        max-width: 700px;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-sizing: border-box;
+        color: #fff;
+      }
+      .glass-container input,
+      .glass-container select {
+        color: #000;
+        padding: 8px;
+        margin: 5px 0 15px 0;
+        width: 100%;
+        border-radius: 5px;
+        border: none;
+      }
+      .glass-container button {
+        background-color: #c0b995;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 15px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+      .glass-container button:hover {
+        background-color: #b39c6d;
+      }
+      h2 {
+        text-align: center;
+        color: #ffffff;
+        margin-bottom: 20px;
+      }
+      .meal-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        margin: 10px 0;
+      }
+      .meal-card h3 {
+        margin: 0 0 10px 0;
+        color: #ffd700;
+      }
+      .meal-card p {
+        margin: 2px 0;
+      }
+      .meal-card a {
+        color: #00ffff;
+        text-decoration: underline;
+      }
+      .navbar {
+        width: 100%;
+        background: rgba(46, 125, 50, 0.95);
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+      }
+      .navbar .navbar-brand {
+        color: #fff;
+        font-size: 1.5rem;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .navbar .nav-links {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+      .navbar .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .navbar .nav-links a:hover {
+        color: #ffd700;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a class="navbar-brand" href="{{ url_for('dashboard') }}">Diet Planner</a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('exercise') }}">Exercise</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      </div>
+    </nav>
+    <div class="glass-container">
+      <h2>BMI & Calorie Tracker</h2>
+      <form method="POST">
+        <label>Weight (kg)</label>
+        <input type="number" name="weight" value="" required />
+        <label>Height (cm)</label>
+        <input type="number" name="height" value="" required />
+        <label>Age</label>
+        <input type="number" name="age" value="" required />
+        <label>Activity Level</label>
+        <select name="activity">
+          <option value="1.2">Sedentary</option>
+          <option value="1.375">Light</option>
+          <option value="1.55">Moderate</option>
+          <option value="1.725">Active</option>
+          <option value="1.9">Very Active</option>
+        </select>
+        <button type="submit">Calculate & Generate Meal Plan</button>
+      </form>
+
+      {% if bmi_result %}
+      <p><strong>Your BMI:</strong> {{ bmi_result }}</p>
+      {% endif %} {% if daily_calories %}
+      <p><strong>Daily Calories:</strong> ~{{ daily_calories }} kcal</p>
+      {% endif %} {% if weekly_meal_plan %}
+      <h2>Your Weekly Meal Plan</h2>
+      {% for day, meals_data in weekly_meal_plan.items() %}
+      <h3>{{ day }}</h3>
+      {% if meals_data.error %}
+      <p style="color: red">{{ meals_data.error }}</p>
+      {% else %} {% for meal in meals_data.meals %}
+      <div class="meal-card">
+        <h3>{{ meal.title }}</h3>
+        <p><strong>Type:</strong> {{ meal.type|title }}</p>
+        <p><strong>Cuisine:</strong> Indian</p>
+        <p><strong>Prep Time:</strong> {{ meal.readyInMinutes }} mins</p>
+        <p><strong>Servings:</strong> {{ meal.servings }}</p>
+
+        {% if meal.ingredients %}
+        <div style="margin: 10px 0">
+          <strong>Ingredients:</strong>
+          <ul style="margin: 5px 0; padding-left: 20px">
+            {% for ingredient in meal.ingredients %}
+            <li>{{ ingredient }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %} {% if meal.steps %}
+        <div style="margin: 10px 0">
+          <strong>Cooking Steps:</strong>
+          <ol style="margin: 5px 0; padding-left: 20px">
+            {% for step in meal.steps %}
+            <li>{{ step }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+        {% endif %}
+
+        <p>
+          <a href="{{ meal.sourceUrl }}" target="_blank" style="color: #ffd700"
+            >View Full Recipe</a
+          >
+        </p>
+      </div>
+      {% endfor %}
+      <p>
+        <strong>Nutrients:</strong> Calories: {{ meals_data.nutrients.calories
+        }} kcal, Protein: {{ meals_data.nutrients.protein }} g, Fat: {{
+        meals_data.nutrients.fat }} g, Carbs: {{
+        meals_data.nutrients.carbohydrates }} g
+      </p>
+      {% endif %}
+      <hr />
+      {% endfor %} {% endif %}
+    </div>
+  </body>
+</html>

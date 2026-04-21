@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Quinoa Veggie Salad",
+    "type": "veg",
+    "goal": "weight_loss",
+    "ingredients": [
+      "1 cup quinoa",
+      "1 cup chopped cucumber",
+      "1 cup cherry tomatoes",
+      "1/2 cup chopped bell peppers",
+      "2 tbsp olive oil",
+      "Salt to taste",
+      "Lemon juice"
+    ],
+    "steps": [
+      "Cook quinoa and let it cool.",
+      "Mix all vegetables in a bowl.",
+      "Add quinoa and toss.",
+      "Drizzle olive oil, lemon juice, and salt.",
+      "Serve fresh."
+    ]
+  },
+  {
+    "name": "Grilled Tandoori Chicken",
+    "type": "nonveg",
+    "goal": "muscle_gain",
+    "ingredients": [
+      "200g chicken",
+      "1 tsp yogurt",
+      "1 tsp tandoori masala",
+      "Lemon juice",
+      "Salt to taste"
+    ],
+    "steps": [
+      "Marinate chicken with yogurt, spices, and lemon.",
+      "Grill or bake until cooked.",
+      "Serve hot with salad."
+    ]
+  }
+]

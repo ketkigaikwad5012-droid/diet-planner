@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Diet Planner</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1600&q=80")
+          no-repeat center center/cover;
+        background-attachment: fixed;
+        min-height: 100vh;
+        color: #fff;
+      }
+
+      .navbar {
+        width: 100%;
+        background: rgba(46, 125, 50, 0.95);
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+        flex-wrap: wrap;
+      }
+
+      .navbar-brand {
+        font-size: 2.2rem;
+        font-weight: 800;
+        color: #fdfdfd;
+        text-decoration: none;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px; /* Reduced from 30px */
+      }
+      .nav-links a {
+        color: #ffffff !important;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        padding: 8px 16px;
+        border-radius: 25px;
+      }
+
+      .nav-links a:hover {
+        color: #2e8b57 !important;
+        background: rgba(46, 139, 87, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .nav-links img {
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        width: 45px;
+        height: 45px;
+        border: 3px solid transparent;
+      }
+
+      .nav-links img:hover {
+        transform: scale(1.1);
+        border-color: #2e8b57;
+        box-shadow: 0 4px 15px rgba(46, 139, 87, 0.3);
+      }
+
+      .dashboard-container {
+        max-width: 1200px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+
+      .welcome-section {
+        text-align: center;
+        margin-bottom: 60px;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        padding: 50px 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .welcome-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #ffd700, #c0b995);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .welcome-subtitle {
+        font-size: 1.4rem;
+        color: #ccc;
+        margin-bottom: 10px;
+      }
+
+      .date-display {
+        font-size: 1.1rem;
+        color: #ffd700;
+        font-weight: 600;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-bottom: 50px;
+      }
+
+      .feature-card {
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        padding: 40px 30px;
+        text-decoration: none;
+        color: inherit;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      }
+
+      .feature-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5px;
+        background: linear-gradient(135deg, #ffd700, #c0b995);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        border-color: rgba(255, 215, 0, 0.4);
+      }
+
+      .feature-icon {
+        font-size: 4.5rem;
+        margin-bottom: 25px;
+        background: linear-gradient(135deg, #ffd700, #c0b995);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+      }
+
+      .feature-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ffd700;
+        margin-bottom: 15px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      }
+
+      .feature-description {
+        font-size: 1.1rem;
+        color: #ccc;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .feature-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 215, 0, 0.2),
+          rgba(192, 185, 149, 0.2)
+        );
+        color: #ffd700;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+      }
+
+      .stats-section {
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(15px);
+        border-radius: 25px;
+        padding: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .stats-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #ffd700;
+        text-align: center;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 25px;
+      }
+
+      .stat-card {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #ffd700;
+        margin-bottom: 10px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        color: #ccc;
+        font-weight: 600;
+      }
+
+      /* Animation for cards */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .feature-card {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+
+      .feature-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .feature-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .feature-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .feature-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 15px 20px;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        .nav-links {
+          gap: 15px;
+        }
+
+        .welcome-title {
+          font-size: 2.5rem;
+        }
+
+        .features-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-card {
+          padding: 30px 20px;
+        }
+
+        .feature-icon {
+          font-size: 3.5rem;
+        }
+
+        .dashboard-container {
+          margin: 20px auto;
+          padding: 0 15px;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .welcome-title {
+          font-size: 2rem;
+        }
+
+        .feature-title {
+          font-size: 1.5rem;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+      }
+    </style>
+
+    <script
+      src="https://kit.fontawesome.com/6c7e2e5f7d.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <a class="navbar-brand" href="{{ url_for('dashboard') }}">Diet Planner</a>
+      <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}"> Dashboard</a>
+        <a href="{{ url_for('progress') }}"> Progress</a>
+        <a href="{{ url_for('exercise') }}"> Exercise</a>
+        <a href="{{ url_for('logout') }}"> Logout</a>
+        <a href="{{ url_for('profile') }}">
+          <img
+            src="{{ url_for('static', filename='images/profile_icon.png') }}"
+            alt="Profile"
+          />
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+      <!-- Welcome Section -->
+      <div class="welcome-section">
+        <h1 class="welcome-title">Welcome Back, {{ user }}!</h1>
+        <p class="welcome-subtitle">
+          Your journey to better health starts here
+        </p>
+        <p class="date-display" id="currentDate"></p>
+      </div>
+
+      <!-- Features Grid -->
+      <div class="features-grid">
+        <!-- Meal Plan Card -->
+        <a href="{{ url_for('meal_plan') }}" class="feature-card">
+          <div class="feature-icon"></div>
+          <h3 class="feature-title">Meal Planning</h3>
+          <p class="feature-description">
+            Calculate your BMI, get personalized calorie targets, and generate
+            custom meal plans tailored to your goals.
+          </p>
+          <span class="feature-badge">⚡ Quick Setup</span>
+        </a>
+
+        <!-- Recipes Card -->
+        <a href="{{ url_for('recipes_page') }}" class="feature-card">
+          <div class="feature-icon"></div>
+          <h3 class="feature-title">Healthy Recipes</h3>
+          <p class="feature-description">
+            Discover AI-generated Indian recipes, filter by diet type, and add
+            your own creations to the collection.
+          </p>
+          <span class="feature-badge"> AI Powered</span>
+        </a>
+
+        <!-- Progress Card -->
+        <a href="{{ url_for('progress') }}" class="feature-card">
+          <div class="feature-icon"></div>
+          <h3 class="feature-title">Progress Tracking</h3>
+          <p class="feature-description">
+            Monitor your fitness journey with interactive charts, weekly
+            overviews, and detailed progress analytics.
+          </p>
+          <span class="feature-badge">Live Charts</span>
+        </a>
+
+        <!-- Exercise Card -->
+        <a href="{{ url_for('exercise') }}" class="feature-card">
+          <div class="feature-icon">💪</div>
+          <h3 class="feature-title">Exercise & Fitness</h3>
+          <p class="feature-description">
+            Get personalized workout plans based on your BMI and fitness goals.
+            Build strength, lose weight, or maintain your health with expert
+            guidance.
+          </p>
+          <span class="feature-badge">BMI-Based Plans</span>
+        </a>
+      </div>
+
+      <!-- Quick Stats Section -->
+      <div class="stats-section">
+        <h2 class="stats-title">Your Quick Stats</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="mealsPlanned">0</div>
+            <div class="stat-label">Meals Planned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="recipesTried">0</div>
+            <div class="stat-label">Recipes Tried</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="progressDays">0</div>
+            <div class="stat-label">Days Tracked</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="goalsAchieved">0%</div>
+            <div class="stat-label">Goals Achieved</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Update current date
+      function updateCurrentDate() {
+        const now = new Date();
+        const options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        document.getElementById("currentDate").textContent =
+          now.toLocaleDateString("en-US", options);
+      }
+
+      // Animate stats counting
+      function animateStats() {
+        const stats = {
+          mealsPlanned: 12,
+          recipesTried: 8,
+          progressDays: 15,
+          goalsAchieved: 75,
+        };
+
+        Object.keys(stats).forEach((stat) => {
+          let current = 0;
+          const target = stats[stat];
+          const element = document.getElementById(stat);
+          const increment = target / 50;
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            element.textContent =
+              stat === "goalsAchieved"
+                ? Math.round(current) + "%"
+                : Math.round(current);
+          }, 30);
+        });
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        updateCurrentDate();
+        setTimeout(animateStats, 1000);
+
+        // Add hover effects
+        const cards = document.querySelectorAll(".feature-card");
+        cards.forEach((card) => {
+          card.addEventListener("mouseenter", function () {
+            this.style.transform = "translateY(-15px) scale(1.02)";
+          });
+          card.addEventListener("mouseleave", function () {
+            this.style.transform = "translateY(0) scale(1)";
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
